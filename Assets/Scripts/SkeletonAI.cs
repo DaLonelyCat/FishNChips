@@ -19,7 +19,7 @@ public class SkeletonAI : MonoBehaviour
 
         // Script mencari otomatis object yang punya Tag "Player"
         GameObject p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) 
+        if (p != null)
         {
             player = p.transform;
         }
@@ -38,7 +38,7 @@ public class SkeletonAI : MonoBehaviour
             // --- LOGIKA SERANG ---
             // Panggil animasi "Skeleton_Attack"
             // (Pastikan nama ini SAMA PERSIS dengan nama file animasi kamu)
-            anim.Play("Skeleton_Attack"); 
+            anim.Play("Skeleton_Attack");
         }
         else
         {
@@ -62,7 +62,7 @@ public class SkeletonAI : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= damage;
-        
+
         if (currentHealth <= 0)
         {
             Die();
@@ -73,11 +73,11 @@ public class SkeletonAI : MonoBehaviour
     {
         isDead = true;
         anim.Play("Skeleton_Death"); // Mainkan animasi mati
-        
+
         // Matikan collider supaya mayatnya bisa diinjak/dilewati
-        GetComponent<Collider2D>().enabled = false; 
-        
+        GetComponent<Collider2D>().enabled = false;
+
         // Hapus mayat dari dunia setelah 2 detik
-        Destroy(gameObject, 2f); 
+        Destroy(gameObject, 2f);
     }
 }
