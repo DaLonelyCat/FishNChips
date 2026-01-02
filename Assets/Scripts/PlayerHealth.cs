@@ -9,10 +9,18 @@ public class PlayerHealth : MonoBehaviour
     public Image healthBarFill; // Tempat naruh gambar hijau
 
     void Start()
+{
+    currentHealth = maxHealth;
+
+    // Keep health bar across scenes
+    if (healthBarFill != null)
     {
-        currentHealth = maxHealth;
-        UpdateBar(); // Update tampilan awal
+        DontDestroyOnLoad(healthBarFill.transform.root.gameObject);
     }
+
+    UpdateBar();
+}
+
 
     public void TakeDamage(int damage)
     {

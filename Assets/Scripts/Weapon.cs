@@ -5,6 +5,19 @@ public class Weapon : MonoBehaviour
     public Transform firePoint;
     public GameObject bulletPrefab;
 
+    public AudioClip shootSound;
+    private AudioSource audioSource;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+        audioSource.playOnAwake = false;
+    }
+
     void Update()
     {
         // 1. Logika Mengatur Arah Tembakan (Memutar FirePoint)
@@ -30,7 +43,7 @@ public class Weapon : MonoBehaviour
         }
 
         // 2. Logika Menembak
-        if (Input.GetButtonDown("Fire1")) 
+        if (Input.GetButtonDown("Fire1"))
         {
             Shoot();
         }
@@ -38,6 +51,12 @@ public class Weapon : MonoBehaviour
 
     void Shoot()
     {
+        // ADD THIS LINE - Play shoot sound
+        if (shootSound != null)
+        {
+            audioSource.PlayOneShot(shootSound);
+        }
+
         // Munculkan peluru sesuai rotasi FirePoint saat ini
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
     }
